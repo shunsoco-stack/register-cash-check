@@ -1,4 +1,11 @@
-import type { AppData, CashCheck, Phase, Register } from "./types";
+import {
+  DENOMINATIONS,
+  type AppData,
+  type CashCheck,
+  type Counts,
+  type Phase,
+  type Register,
+} from "./types";
 
 export const PHASES = ["opening", "closing"] as const;
 export const PHASE_LABELS: Record<Phase, string> = { opening: "開店前", closing: "閉店後" };
@@ -33,6 +40,31 @@ export function findCheck(
   return data.checks.find(
     (check) => check.registerId === registerId && check.date === date && check.phase === phase,
   );
+}
+
+export function sameCheckContent(
+  left: CashCheck | undefined,
+  right: CashCheck | undefined,
+): boolean {
+  if (!left || !right) {
+    return left === right;
+  }
+
+  return (
+    left.id === right.id &&
+    left.registerId === right.registerId &&
+    left.date === right.date &&
+    left.phase === right.phase &&
+    left.time === right.time &&
+    left.expected === right.expected &&
+    left.otherAmount === right.otherAmount &&
+    left.note === right.note &&
+    sameCounts(left.counts, right.counts)
+  );
+}
+
+function sameCounts(left: Counts, right: Counts): boolean {
+  return DENOMINATIONS.every((denomination) => left[denomination] === right[denomination]);
 }
 
 export function upsertCheck(data: AppData, check: CashCheck): AppData {

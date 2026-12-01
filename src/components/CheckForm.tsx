@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import {
   calculateChange,
   calculateTotal,
@@ -8,7 +8,7 @@ import {
   formatYen,
 } from "@/lib/counts";
 import { getJapanDateTime, isValidTime } from "@/lib/dates";
-import { upsertCheck } from "@/lib/registers";
+import { findCheck, sameCheckContent, upsertCheck } from "@/lib/registers";
 import {
   MAX_COUNT,
   MAX_NOTE_LENGTH,
@@ -50,6 +50,7 @@ export function CheckForm({
   onSaved: () => void;
 }) {
   const { today, nowTime, updateData } = useApp();
+  const openedCheck = useRef(check);
   const [time, setTime] = useState(check?.time ?? nowTime);
   const [expectedText, setExpectedText] = useState(
     check ? String(check.expected) : phase === "opening" ? String(register.openingTarget) : "",
@@ -123,7 +124,27 @@ export function CheckForm({
       otherAmount,
       note: note.trim(),
     };
-    if (!updateData((current) => upsertCheck(current, recordedCheck))) {
+    let conflict = false;
+    const saved = updateData((current) => {
+      const latest = findCheck(current, register.id, date, phase);
+      if (openedCheck.current) {
+        if (!sameCheckContent(latest, openedCheck.current)) {
+          conflict = true;
+          return current;
+        }
+      } else if (latest) {
+        conflict = true;
+        return current;
+      }
+      return upsertCheck(current, recordedCheck);
+    });
+    if (conflict) {
+      setError(
+        "別のタブでこの点検が更新されています。画面を閉じて、最新の内容を確認してからやり直してください。",
+      );
+      return;
+    }
+    if (!saved) {
       setError("点検を保存できませんでした。画面上の保存状態を確認してください。");
       return;
     }

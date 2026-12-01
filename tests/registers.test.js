@@ -5,6 +5,7 @@ const {
   findCheck,
   getPendingChecks,
   removeRegister,
+  sameCheckContent,
   upsertCheck,
   upsertRegister,
 } = require("../src/lib/registers");
@@ -81,4 +82,23 @@ test("閉店後の点検を開店前とは別の記録として保持する", ()
   const updated = upsertCheck(data(), closing);
   assert.equal(updated.checks.length, 2);
   assert.equal(getPendingChecks(updated, date).length, 0);
+});
+
+test("同じ点検内容なら同一と判定する", () => {
+  assert.equal(sameCheckContent(check(), check()), true);
+});
+
+test("想定残高やメモが違えば同一ではない", () => {
+  assert.equal(sameCheckContent(check(), check({ expected: 11900 })), false);
+  assert.equal(sameCheckContent(check(), check({ note: "入力誤りを修正" })), false);
+});
+
+test("金種の枚数が違えば同一ではない", () => {
+  assert.equal(sameCheckContent(check(), check({ counts: { ...check().counts, 1000: 3 } })), false);
+});
+
+test("片方が無い場合は同一ではない", () => {
+  assert.equal(sameCheckContent(check(), undefined), false);
+  assert.equal(sameCheckContent(undefined, check()), false);
+  assert.equal(sameCheckContent(undefined, undefined), true);
 });
