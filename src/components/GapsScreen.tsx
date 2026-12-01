@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { formatYen } from "@/lib/counts";
 import { getIssues } from "@/lib/discrepancies";
-import { PHASE_LABELS } from "@/lib/registers";
+import { applyCheckNote, PHASE_LABELS } from "@/lib/registers";
 import { MAX_NOTE_LENGTH } from "@/lib/types";
 import type { CashCheck } from "@/lib/types";
 import { useApp } from "./AppProvider";
@@ -18,6 +18,8 @@ function IssueNote({ check }: { check: CashCheck }) {
   const id = useId();
   const [draft, setDraft] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
+  const openedNote = useRef(check.note);
 
   return (
     <form
@@ -28,16 +30,27 @@ function IssueNote({ check }: { check: CashCheck }) {
           return;
         }
         const note = draft.trim();
-        if (
-          updateData((current) => ({
-            ...current,
-            checks: current.checks.map((entry) =>
-              entry.id === check.id ? { ...entry, note } : entry,
-            ),
-          }))
-        ) {
+        let conflict = false;
+        const savedOk = updateData((current) => {
+          const next = applyCheckNote(current, check.id, note, openedNote.current);
+          if (!next) {
+            conflict = true;
+            return current;
+          }
+          return next;
+        });
+        if (conflict) {
+          setError(
+            "別のタブでこのメモが更新されています。画面を閉じて、最新の内容を確認してからやり直してください。",
+          );
+          setSaved(false);
+          return;
+        }
+        if (savedOk) {
           setDraft(null);
+          setError("");
           setSaved(true);
+          openedNote.current = note;
         }
       }}
     >
@@ -50,11 +63,20 @@ function IssueNote({ check }: { check: CashCheck }) {
           value={draft ?? check.note}
           placeholder="例 釣銭不足で補充"
           onChange={(event) => {
+            if (draft === null) {
+              openedNote.current = check.note;
+            }
             setDraft(event.target.value);
             setSaved(false);
+            setError("");
           }}
         />
       </div>
+      {error && (
+        <p className="notice danger" role="alert">
+          {error}
+        </p>
+      )}
       <div className="actions">
         <button
           className="button secondary"

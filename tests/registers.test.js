@@ -5,6 +5,7 @@ const {
   findCheck,
   getPendingChecks,
   removeRegister,
+  applyCheckNote,
   sameCheckContent,
   sameRegisterContent,
   upsertCheck,
@@ -122,4 +123,19 @@ test("レジ設定の片方が無い場合は同一ではない", () => {
   assert.equal(sameRegisterContent(register(), undefined), false);
   assert.equal(sameRegisterContent(undefined, register()), false);
   assert.equal(sameRegisterContent(undefined, undefined), true);
+});
+
+test("想定どおりのメモなら点検メモを更新する", () => {
+  const updated = applyCheckNote(data(), "check-1", "釣銭不足で補充", "");
+  assert.equal(updated.checks[0].note, "釣銭不足で補充");
+  assert.equal(updated.checks[0].expected, check().expected);
+});
+
+test("別のメモに変わっていれば点検メモの更新を拒否する", () => {
+  const current = applyCheckNote(data(), "check-1", "先に保存したメモ", "");
+  assert.equal(applyCheckNote(current, "check-1", "後から書いたメモ", ""), null);
+});
+
+test("存在しない点検のメモ更新を拒否する", () => {
+  assert.equal(applyCheckNote(data(), "missing", "メモ", ""), null);
 });

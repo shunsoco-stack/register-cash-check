@@ -92,6 +92,23 @@ export function upsertCheck(data: AppData, check: CashCheck): AppData {
   return { ...data, checks };
 }
 
+export function applyCheckNote(
+  data: AppData,
+  checkId: string,
+  note: string,
+  expectedPreviousNote: string,
+): AppData | null {
+  const latest = data.checks.find((entry) => entry.id === checkId);
+  if (!latest || latest.note !== expectedPreviousNote) {
+    return null;
+  }
+
+  return {
+    ...data,
+    checks: data.checks.map((entry) => (entry.id === checkId ? { ...entry, note } : entry)),
+  };
+}
+
 export function getPendingChecks(data: AppData, date: string): PendingCheck[] {
   const completed = new Set(
     data.checks
