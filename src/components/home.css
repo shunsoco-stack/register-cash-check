@@ -1,0 +1,300 @@
+/* 今日の点検の見出し */
+.home-screen {
+  display: grid;
+  gap: 24px;
+}
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 225px;
+  overflow: hidden;
+  padding: 38px 43px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #352337, #563759);
+  color: #fff;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 515px;
+}
+.hero-content h1 {
+  margin: 12px 0 9px;
+  font-size: clamp(2rem, 4vw, 3.05rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.hero-content > p:last-child {
+  max-width: 420px;
+  color: #f1e4f0;
+  line-height: 1.8;
+}
+.hero-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #f6e8f4;
+  font-size: 0.9rem;
+}
+.hero-date span {
+  margin-left: 3px;
+  color: #e5d0e4;
+  font-size: 0.77rem;
+}
+
+.hero-illustration {
+  position: absolute;
+  top: 14px;
+  right: 6%;
+  width: 230px;
+  height: 194px;
+  pointer-events: none;
+}
+.hero-illustration::before {
+  position: absolute;
+  inset: -48px -80px -52px -38px;
+  border: 1px solid #f4d5ef35;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 22px #f4d5ef13,
+    0 0 0 45px #f4d5ef13;
+  content: "";
+}
+.hero-note {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 138px;
+  border: 1px solid #f7e5d9;
+  border-radius: 13px;
+  box-shadow: 0 7px 18px #1d101b3f;
+}
+.hero-note-back {
+  top: 24px;
+  left: 48px;
+  transform: rotate(-16deg);
+  background: #dec2d9;
+}
+.hero-note-front {
+  top: 25px;
+  left: 75px;
+  transform: rotate(13deg);
+  background: #f8e8de;
+  color: #694c69;
+}
+.hero-coin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 4px double currentColor;
+  border-radius: 50%;
+  background: #efc982;
+  color: #76501e;
+  box-shadow: 0 4px 10px #26192640;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.hero-coin-back {
+  right: 19px;
+  bottom: 32px;
+}
+.hero-coin-front {
+  right: 46px;
+  bottom: 15px;
+  background: #ffe3a8;
+}
+
+/* 優先確認の件数 */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.metric-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 19px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.metric-card:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.metric-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border-radius: 12px;
+}
+.metric-card.pending .metric-icon {
+  background: #f9edd8;
+  color: #805114;
+}
+.metric-card.gaps .metric-icon {
+  background: #f8e6ea;
+  color: #933549;
+}
+.metric-card.change .metric-icon {
+  background: #ebe8f5;
+  color: #564379;
+}
+.metric-body {
+  display: grid;
+  gap: 3px;
+}
+.metric-label {
+  font-weight: 700;
+}
+.metric-value {
+  font-size: 2.1rem;
+  line-height: 1.18;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.metric-value small {
+  margin-left: 5px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.metric-detail {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.metric-arrow {
+  align-self: center;
+  color: var(--muted);
+}
+
+/* 未点検と日別集計 */
+.home-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 20px;
+}
+.home-panel .section-heading {
+  margin-bottom: 14px;
+}
+.pending-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pending-list li + li {
+  border-top: 1px solid var(--border);
+}
+.pending-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.pending-list a:hover {
+  color: var(--accent);
+}
+.pending-register {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.pending-register svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+.daily-table table {
+  min-width: 265px;
+  font-size: 0.86rem;
+}
+.daily-table th:not(:first-child),
+.daily-table td {
+  text-align: right;
+  white-space: nowrap;
+}
+.daily-table :is(th, td) {
+  padding-inline: 8px;
+}
+.daily-table tbody a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  min-height: 44px;
+}
+.daily-table tbody th {
+  padding-block: 0;
+}
+.today-mark {
+  color: var(--accent);
+  font-size: 0.73rem;
+}
+
+/* 幅の狭い画面 */
+@media (max-width: 900px) {
+  .home-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .home-screen {
+    gap: 16px;
+  }
+  .home-hero {
+    min-height: 172px;
+    padding: 23px 20px;
+  }
+  .hero-content {
+    max-width: 360px;
+  }
+  .hero-content > p:last-child {
+    max-width: 250px;
+    font-size: 0.9rem;
+  }
+  .hero-illustration {
+    right: -62px;
+    top: 4px;
+    transform: scale(0.72);
+    opacity: 0.36;
+  }
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .metric-card {
+    align-items: center;
+    padding: 12px 14px;
+  }
+  .metric-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1px 8px;
+    align-items: center;
+  }
+  .metric-value {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    font-size: 1.6rem;
+  }
+  .metric-detail {
+    grid-column: 1;
+  }
+  .home-columns {
+    gap: 16px;
+  }
+}

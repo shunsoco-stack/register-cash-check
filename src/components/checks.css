@@ -1,0 +1,267 @@
+/* 点検一覧と絞り込み */
+
+.check-heading,
+.check-history-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.check-heading > div,
+.check-entry-heading > div,
+.check-history-day {
+  min-width: 0;
+}
+
+.check-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.check-filters .field {
+  min-width: 0;
+}
+
+.check-filters :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+
+.check-history-heading {
+  margin-bottom: 1rem;
+}
+
+.check-history-heading h2,
+.check-day-summary,
+.check-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.check-history-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.check-history-table table {
+  width: 100%;
+  min-width: 34rem;
+}
+
+.check-history-register {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.check-history-table td.yen {
+  white-space: nowrap;
+}
+
+/* 日別点検カード */
+
+.check-entry-list {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.check-entry {
+  min-width: 0;
+}
+
+.check-entry-pending {
+  border-inline-start: 3px solid #cf9a58;
+}
+
+.check-entry-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.check-entry-heading h2 {
+  margin: 0.4rem 0 0.1rem;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.check-entry-heading h2 span {
+  display: inline-block;
+  margin-inline-start: 0.65em;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.check-entry-heading .muted {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.check-entry-heading .button {
+  flex-shrink: 0;
+}
+
+.check-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
+  gap: 0.75rem 1rem;
+  margin: 1rem 0 0;
+}
+
+.check-metrics dt {
+  font-size: 0.82rem;
+}
+
+.check-metrics dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.075rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.check-gap-amount {
+  color: #a3374e;
+  font-weight: 700;
+}
+
+.check-replenishment {
+  margin: 0.7rem 0 0;
+  color: #7b4818;
+  font-weight: 650;
+}
+
+.check-entry-note {
+  margin: 0.8rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  background: #f7f3ed;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.check-save-message:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.check-save-message:not(:empty) {
+  margin: 0;
+  color: #286244;
+  font-weight: 650;
+}
+
+/* 点検フォーム */
+
+.check-form {
+  display: grid;
+  gap: 1.15rem;
+  min-width: 0;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e4ddd5;
+}
+
+.check-form .field,
+.check-form input,
+.check-form textarea {
+  min-width: 0;
+}
+
+.check-form input,
+.check-form textarea {
+  width: 100%;
+}
+
+.check-form input[type="time"],
+.check-form .check-other-input {
+  max-width: 15rem;
+}
+
+.check-denominations {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.check-denominations legend {
+  margin-bottom: 0.65rem;
+  font-weight: 700;
+}
+
+.check-denomination-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.check-count-input {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.check-count-input span {
+  font-size: 0.875rem;
+}
+
+.check-form-summary {
+  padding: 0.85rem;
+  border-radius: 0.6rem;
+  background: #f7f3ed;
+}
+
+.check-form-summary .check-metrics {
+  margin: 0;
+}
+
+.check-form-summary .muted {
+  margin: 0.65rem 0 0;
+  font-size: 0.875rem;
+}
+
+.check-form-error {
+  margin: 0;
+  color: #a3374e;
+}
+
+.check-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+/* スマートフォン */
+
+@media (max-width: 36rem) {
+  .check-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .check-filters .button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .check-entry-heading {
+    flex-wrap: wrap;
+  }
+
+  .check-form-basics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

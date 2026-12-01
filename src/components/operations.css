@@ -1,0 +1,81 @@
+/* レジ設定 */
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.register-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.operation-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: #eee5ef;
+  color: var(--accent-dark);
+}
+
+.money-details {
+  margin: 0;
+}
+
+.money-details > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.money-details dt,
+.operation-small {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.money-details dd {
+  margin: 0;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 過不足と補充 */
+.issue-sections {
+  gap: 28px;
+}
+.issue-sections section,
+.issue-card {
+  scroll-margin-top: 18px;
+}
+.issue-card {
+  display: grid;
+  gap: 12px;
+}
+.issue-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.issue-note {
+  max-width: 635px;
+  gap: 9px;
+}
+
+@media (max-width: 900px) {
+  .register-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .register-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+/* 基本設定 */
+:root {
+  color-scheme: light;
+  --background: #f7f3ee;
+  --surface: #fff;
+  --ink: #2e2530;
+  --muted: #625965;
+  --accent: #583958;
+  --accent-dark: #422a43;
+  --border: #e6dce1;
+  --danger: #943249;
+  --warning: #795019;
+  --shadow: 0 3px 12px #452b4310;
+  --content: 1160px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 0;
+  scroll-padding-bottom: 86px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Noto Sans CJK JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.6;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: var(--accent);
+}
+a:hover {
+  color: var(--accent-dark);
+}
+:focus-visible {
+  outline: 3px solid #8171a7;
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2,
+h3 {
+  font-weight: 750;
+  line-height: 1.4;
+}
+h2 {
+  font-size: 1.24rem;
+}
+h3 {
+  font-size: 1.06rem;
+}
+.muted {
+  color: var(--muted);
+}
+.yen,
+time {
+  font-variant-numeric: tabular-nums;
+}
+.amount-danger {
+  color: var(--danger);
+  font-weight: 750;
+}
+.amount-warning {
+  color: var(--warning);
+  font-weight: 750;
+}
+
+/* ページとカード */
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 23px;
+}
+
+.page-heading h1 {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.28;
+}
+
+.page-description {
+  max-width: 760px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.eyebrow {
+  margin-bottom: 5px;
+  color: var(--accent);
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.panel {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.section-heading p {
+  margin-top: 4px;
+  font-size: 0.88rem;
+}
+.stack {
+  display: grid;
+  gap: 16px;
+}
+.empty-state {
+  padding: 18px;
+  border-radius: 10px;
+  background: #faf6f3;
+  color: var(--muted);
+}
+.notice {
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f4eef5;
+}
+.notice.danger {
+  border-color: #edcad2;
+  background: #fff0f3;
+  color: #85283f;
+}
+.notice.good {
+  border-color: #bbddc9;
+  background: #ebf7ef;
+  color: #255c41;
+}
+.notice a {
+  text-decoration: underline;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+}
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 25px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: #eee7ef;
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.badge.warning {
+  background: #fbefd9;
+  color: #734708;
+}
+.badge.danger {
+  background: #fbe6eb;
+  color: #89243b;
+}
+.badge.good {
+  background: #e5f4eb;
+  color: #245e40;
+}
+.badge.neutral {
+  background: #f0eaee;
+  color: #554853;
+}
+
+/* 操作ボタンと入力欄 */
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--accent-dark);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.button.secondary {
+  border-color: #cbbdcb;
+  background: #fff;
+  color: var(--accent-dark);
+}
+.button.ghost {
+  background: #f4eef5;
+  color: var(--accent-dark);
+}
+.button.secondary:hover,
+.button.ghost:hover {
+  background: #eee3ef;
+}
+.button.destructive {
+  background: #9a3149;
+  color: #fff;
+}
+.button.destructive:hover {
+  background: #7f243a;
+}
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.field label,
+.field > span:first-child {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.field small {
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+:is(input, select, textarea):not([type="file"], [type="checkbox"], [type="radio"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #cbbfca;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+}
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.visually-hidden:focus + .file-label {
+  outline: 3px solid #8171a7;
+  outline-offset: 3px;
+}
+
+/* 表と確認ダイアログ */
+.scroll-table {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 10px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+thead th {
+  background: #f6f1f4;
+  color: #584a57;
+}
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.confirm-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(465px, calc(100vw - 36px));
+  max-height: calc(100svh - 36px);
+  margin: auto;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 16px 70px #291b2947;
+}
+
+.confirm-dialog::backdrop {
+  background: #30233391;
+}
+.confirm-dialog h2 {
+  margin-bottom: 11px;
+}
+.confirm-dialog .actions {
+  justify-content: end;
+  margin-top: 19px;
+}

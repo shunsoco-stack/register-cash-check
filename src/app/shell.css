@@ -1,0 +1,218 @@
+/* 共通ヘッダーとナビゲーション */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.app-header,
+.app-nav {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.header-inner,
+.nav-inner,
+.main-content,
+.app-footer {
+  width: min(100%, var(--content));
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 76px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-icon {
+  display: grid;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-dark);
+  color: #fff;
+}
+
+.brand-name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.shop-name {
+  color: var(--muted);
+  font-size: 0.89rem;
+  overflow-wrap: anywhere;
+}
+
+.nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-block: 7px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  background: #eee5ee;
+  color: var(--accent-dark);
+}
+
+.nav-short {
+  display: none;
+}
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding-block: 29px 38px;
+}
+.main-content > .notice {
+  margin-bottom: 16px;
+}
+
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-block: 16px 21px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.81rem;
+}
+
+.app-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-160%);
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* モバイルナビゲーションと余白 */
+@media (max-width: 700px) {
+  .header-inner,
+  .main-content,
+  .app-footer {
+    padding-inline: 15px;
+  }
+  .header-inner {
+    align-items: start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    min-height: 76px;
+    padding-block: 5px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-icon {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .brand-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .brand-name {
+    font-size: 0.99rem;
+  }
+  .shop-name {
+    padding-left: 42px;
+    font-size: 0.76rem;
+  }
+  .app-nav {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+    box-shadow: 0 -4px 20px #35213713;
+  }
+  .nav-inner {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px 4px 5px;
+  }
+  .nav-link {
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    min-height: 50px;
+    padding: 3px 1px;
+    font-size: 0.69rem;
+  }
+  .nav-long {
+    display: none;
+  }
+  .nav-short {
+    display: block;
+    white-space: nowrap;
+  }
+  .main-content {
+    padding-block: 16px 24px;
+  }
+  .app-footer {
+    padding-bottom: calc(75px + env(safe-area-inset-bottom));
+  }
+  .page-heading {
+    margin-bottom: 16px;
+  }
+  .page-description {
+    font-size: 0.91rem;
+  }
+  .panel {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

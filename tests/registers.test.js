@@ -1,0 +1,84 @@
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const {
+  PHASES,
+  findCheck,
+  getPendingChecks,
+  removeRegister,
+  upsertCheck,
+  upsertRegister,
+} = require("../src/lib/registers");
+const { check, data, date, register } = require("./fixtures");
+
+test("開店前と閉店後の2枠を用意する", () => {
+  assert.deepEqual(PHASES, ["opening", "closing"]);
+});
+
+test("新しいレジを追加する", () => {
+  const original = data();
+  const added = register({ id: "register-2", name: "2番レジ" });
+  const updated = upsertRegister(original, added);
+  assert.deepEqual(updated.registers, [register(), added]);
+  assert.equal(original.registers.length, 1);
+});
+
+test("同じIDの設定を上書きする", () => {
+  const changed = register({ name: "予備レジ", openingTarget: 15000, gapThreshold: 200 });
+  assert.deepEqual(upsertRegister(data(), changed).registers, [changed]);
+});
+
+test("点検記録のあるレジは削除を拒否する", () => {
+  const original = data();
+  assert.throws(() => removeRegister(original, "register-1"));
+  assert.deepEqual(original, data());
+});
+
+test("点検記録のないレジを削除できる", () => {
+  const original = data({ registers: [register(), register({ id: "reserve" })] });
+  const updated = removeRegister(original, "reserve");
+  assert.deepEqual(updated.registers, [register()]);
+  assert.equal(updated.checks.length, 1);
+});
+
+test("レジと日付と区分が一致する点検を取得する", () => {
+  assert.deepEqual(findCheck(data(), "register-1", date, "opening"), check());
+});
+
+test("同日の異なる区分は未点検として残る", () => {
+  assert.deepEqual(getPendingChecks(data(), date), [{ register: register(), phase: "closing" }]);
+});
+
+test("他の日の点検を当日の点検扱いにしない", () => {
+  assert.deepEqual(
+    getPendingChecks(data(), "2026-12-02").map((entry) => entry.phase),
+    ["opening", "closing"],
+  );
+});
+
+test("レジごとに別々の未点検枠を返す", () => {
+  const second = register({ id: "register-2" });
+  const pending = getPendingChecks(data({ registers: [register(), second] }), date);
+  assert.equal(pending.length, 3);
+  assert.deepEqual(
+    pending.filter((entry) => entry.register.id === second.id).map((entry) => entry.phase),
+    ["opening", "closing"],
+  );
+});
+
+test("レジがない日の未点検は0件", () => {
+  assert.deepEqual(getPendingChecks(data({ registers: [], checks: [] }), date), []);
+});
+
+test("同じ枠の再保存で点検記録を増やさない", () => {
+  const original = data();
+  const edited = check({ expected: 11900, note: "入力誤りを修正" });
+  assert.deepEqual(upsertCheck(original, edited).checks, [edited]);
+  assert.deepEqual(original.checks, [check()]);
+});
+
+test("閉店後の点検を開店前とは別の記録として保持する", () => {
+  const closing = check({ id: "closing-1", phase: "closing", time: "20:05" });
+  const updated = upsertCheck(data(), closing);
+  assert.equal(updated.checks.length, 2);
+  assert.equal(getPendingChecks(updated, date).length, 0);
+});
