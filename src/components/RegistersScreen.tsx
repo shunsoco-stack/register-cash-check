@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { formatYen } from "@/lib/counts";
-import { removeRegister, upsertRegister } from "@/lib/registers";
+import { removeRegister, sameRegisterContent, upsertRegister } from "@/lib/registers";
 import type { Register } from "@/lib/types";
 import { useApp } from "./AppProvider";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -21,11 +21,40 @@ export function RegistersScreen() {
   }
 
   function save(register: Register) {
-    if (data?.registers.some((other) => other.id !== register.id && other.name === register.name)) {
+    const opened = editing?.register;
+    let conflict = false;
+    let duplicateName = false;
+    const saved = updateData((current) => {
+      if (
+        current.registers.some((other) => other.id !== register.id && other.name === register.name)
+      ) {
+        duplicateName = true;
+        return current;
+      }
+      const latest = current.registers.find((item) => item.id === register.id);
+      if (opened) {
+        if (!sameRegisterContent(latest, opened)) {
+          conflict = true;
+          return current;
+        }
+      } else if (latest) {
+        conflict = true;
+        return current;
+      }
+      return upsertRegister(current, register);
+    });
+    if (duplicateName) {
       setMessage({ error: true, text: "同じ名前のレジが登録されています。" });
       return;
     }
-    if (updateData((current) => upsertRegister(current, register))) {
+    if (conflict) {
+      setMessage({
+        error: true,
+        text: "別のタブでこのレジの設定が更新されています。画面を閉じて、最新の内容を確認してからやり直してください。",
+      });
+      return;
+    }
+    if (saved) {
       setEditing(null);
       setMessage({ error: false, text: register.name + "を保存しました。" });
     }

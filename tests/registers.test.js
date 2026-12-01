@@ -6,6 +6,7 @@ const {
   getPendingChecks,
   removeRegister,
   sameCheckContent,
+  sameRegisterContent,
   upsertCheck,
   upsertRegister,
 } = require("../src/lib/registers");
@@ -101,4 +102,24 @@ test("片方が無い場合は同一ではない", () => {
   assert.equal(sameCheckContent(check(), undefined), false);
   assert.equal(sameCheckContent(undefined, check()), false);
   assert.equal(sameCheckContent(undefined, undefined), true);
+});
+
+test("同じレジ設定なら同一と判定する", () => {
+  assert.equal(sameRegisterContent(register(), register()), true);
+});
+
+test("釣銭下限や過不足の閾値が違えば同一ではない", () => {
+  assert.equal(sameRegisterContent(register(), register({ changeFloor: 6000 })), false);
+  assert.equal(sameRegisterContent(register(), register({ gapThreshold: 200 })), false);
+});
+
+test("名前や準備金が違えば同一ではない", () => {
+  assert.equal(sameRegisterContent(register(), register({ name: "予備レジ" })), false);
+  assert.equal(sameRegisterContent(register(), register({ openingTarget: 15000 })), false);
+});
+
+test("レジ設定の片方が無い場合は同一ではない", () => {
+  assert.equal(sameRegisterContent(register(), undefined), false);
+  assert.equal(sameRegisterContent(undefined, register()), false);
+  assert.equal(sameRegisterContent(undefined, undefined), true);
 });

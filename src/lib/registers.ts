@@ -67,6 +67,23 @@ function sameCounts(left: Counts, right: Counts): boolean {
   return DENOMINATIONS.every((denomination) => left[denomination] === right[denomination]);
 }
 
+export function sameRegisterContent(
+  left: Register | undefined,
+  right: Register | undefined,
+): boolean {
+  if (!left || !right) {
+    return left === right;
+  }
+
+  return (
+    left.id === right.id &&
+    left.name === right.name &&
+    left.openingTarget === right.openingTarget &&
+    left.changeFloor === right.changeFloor &&
+    left.gapThreshold === right.gapThreshold
+  );
+}
+
 export function upsertCheck(data: AppData, check: CashCheck): AppData {
   const current = findCheck(data, check.registerId, check.date, check.phase);
   const checks = current
